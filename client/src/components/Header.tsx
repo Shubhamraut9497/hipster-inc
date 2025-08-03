@@ -58,11 +58,6 @@ export function Header() {
             value={currentTheme} 
             onChange={handleThemeChange}
             className="theme-background border border-gray-300 rounded-md px-3 py-2 text-sm theme-transition focus:outline-none focus:ring-2 focus:ring-opacity-50"
-            style={{
-              focusRingColor: currentTheme === 'theme-1' ? '#3B82F6' :
-                            currentTheme === 'theme-2' ? '#F59E0B' :
-                            '#EC4899'
-            }}
           >
             <option value="theme-1">Theme 1 - Minimal</option>
             <option value="theme-2">Theme 2 - Dark</option>
