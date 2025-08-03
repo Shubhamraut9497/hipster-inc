@@ -11,11 +11,12 @@ export default function Home() {
   
   const { data: products, isLoading: productsLoading, error: productsError, refetch } = useProducts(selectedCategory);
   const { data: categories, isLoading: categoriesLoading } = useCategories();
-
+  console.log("data", products, categories);
   const scrollToProducts = () => {
     document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  console.log(products);
   if (productsError) {
     return (
       <div className="container mx-auto px-4 py-16 text-center">

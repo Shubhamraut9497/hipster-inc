@@ -190,7 +190,7 @@ export default function Contact() {
                   currentTheme === 'theme-2' ? 'text-yellow-500' :
                   'text-pink-600'
                 }`}></i>
-                <p>support@themeshop.com</p>
+                <p>shubhamraut.raut9497@gmail.com</p>
               </div>
               <div className="text-center">
                 <i className={`fas fa-phone text-2xl mb-2 ${
@@ -198,7 +198,7 @@ export default function Contact() {
                   currentTheme === 'theme-2' ? 'text-yellow-500' :
                   'text-pink-600'
                 }`}></i>
-                <p>+1 (555) 123-4567</p>
+                <p>+91 9011516694</p>
               </div>
               <div className="text-center">
                 <i className={`fas fa-map-marker-alt text-2xl mb-2 ${
@@ -206,7 +206,7 @@ export default function Contact() {
                   currentTheme === 'theme-2' ? 'text-yellow-500' :
                   'text-pink-600'
                 }`}></i>
-                <p>San Francisco, CA</p>
+                <p>India, Hyderabad</p>
               </div>
             </div>
           </div>

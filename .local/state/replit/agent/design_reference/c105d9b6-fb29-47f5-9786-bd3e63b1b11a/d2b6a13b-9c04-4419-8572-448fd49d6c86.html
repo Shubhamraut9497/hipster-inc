@@ -1,0 +1,910 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThemeShop - Multi-Theme E-commerce App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;600&family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                        'opensans': ['Open Sans', 'sans-serif'],
+                        'pacifico': ['Pacifico', 'cursive'],
+                        'nunito': ['Nunito', 'sans-serif']
+                    },
+                    colors: {
+                        // Theme 1 - Minimalist
+                        't1-primary': '#3B82F6',
+                        't1-secondary': '#64748B',
+                        't1-background': '#FFFFFF',
+                        't1-surface': '#F8FAFC',
+                        't1-text': '#1E293B',
+                        't1-text-secondary': '#64748B',
+                        
+                        // Theme 2 - Dark Sidebar
+                        't2-primary': '#F59E0B',
+                        't2-secondary': '#6B7280',
+                        't2-background': '#1F2937',
+                        't2-surface': '#374151',
+                        't2-text': '#F9FAFB',
+                        't2-text-secondary': '#D1D5DB',
+                        
+                        // Theme 3 - Colorful
+                        't3-primary': '#EC4899',
+                        't3-secondary': '#8B5CF6',
+                        't3-accent': '#10B981',
+                        't3-warning': '#F59E0B',
+                        't3-background': '#FEF3C7',
+                        't3-surface': '#FFFFFF',
+                        't3-text': '#374151',
+                        't3-text-secondary': '#6B7280'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-in': 'slideIn 0.3s ease-out',
+                        'bounce-gentle': 'bounceGentle 0.6s ease-in-out'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-10px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes bounceGentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .theme-transition {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Theme-specific styles */
+        .theme-1 {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .theme-2 {
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .theme-2 h1, .theme-2 h2, .theme-2 h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .theme-3 {
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .theme-3 h1, .theme-3 .brand {
+            font-family: 'Pacifico', cursive;
+        }
+        
+        /* Custom scrollbar for theme 2 */
+        .theme-2 ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .theme-2 ::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        
+        .theme-2 ::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="theme-1 bg-t1-background text-t1-text theme-transition" id="app-body">
+    <!-- @COMPONENT: App [main application wrapper] -->
+    <div id="app" class="min-h-screen">
+        
+        <!-- @COMPONENT: Header [fixed navigation with theme switcher] -->
+        <header id="app-header" class="fixed top-0 left-0 right-0 z-50 bg-t1-surface shadow-sm border-b border-gray-200 theme-transition">
+            <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+                <!-- @COMPONENT: Logo -->
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-store text-t1-primary text-2xl"></i>
+                    <span class="brand text-xl font-bold text-t1-primary" data-bind="appName">ThemeShop</span>
+                </div>
+                
+                <!-- @COMPONENT: Navigation [desktop] -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="nav-link text-t1-text hover:text-t1-primary theme-transition" data-page="home">Home</a>
+                    <a href="#about" class="nav-link text-t1-text hover:text-t1-primary theme-transition" data-page="about">About</a>
+                    <a href="#contact" class="nav-link text-t1-text hover:text-t1-primary theme-transition" data-page="contact">Contact</a>
+                </nav>
+                
+                <!-- @COMPONENT: ThemeSelector -->
+                <div class="flex items-center space-x-4">
+                    <select id="theme-selector" class="bg-t1-background border border-gray-300 rounded-md px-3 py-2 text-sm theme-transition focus:outline-none focus:ring-2 focus:ring-t1-primary" data-implementation="Should update global theme state via Context API">
+                        <option value="theme-1">Theme 1 - Minimal</option>
+                        <option value="theme-2">Theme 2 - Dark</option>
+                        <option value="theme-3">Theme 3 - Colorful</option>
+                    </select>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-t1-text">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- @COMPONENT: MobileNav [mobile navigation menu] -->
+            <div id="mobile-nav" class="hidden md:hidden bg-t1-surface border-t border-gray-200 theme-transition">
+                <nav class="container mx-auto px-4 py-3 space-y-2">
+                    <a href="#home" class="block nav-link text-t1-text hover:text-t1-primary theme-transition" data-page="home">Home</a>
+                    <a href="#about" class="block nav-link text-t1-text hover:text-t1-primary theme-transition" data-page="about">About</a>
+                    <a href="#contact" class="block nav-link text-t1-text hover:text-t1-primary theme-transition" data-page="contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Header -->
+        
+        <!-- @COMPONENT: MainLayout [responsive main content area] -->
+        <main id="main-content" class="pt-20 theme-transition">
+            
+            <!-- @COMPONENT: HomePage [default page view] -->
+            <div id="home-page" class="page-content">
+                
+                <!-- @COMPONENT: HeroSection -->
+                <section class="hero-section bg-t1-surface py-16 theme-transition">
+                    <div class="container mx-auto px-4 text-center">
+                        <h1 class="text-4xl md:text-6xl font-bold text-t1-text mb-6 animate-fade-in">
+                            <span data-bind="heroTitle">Welcome to ThemeShop</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-t1-text-secondary mb-8 max-w-2xl mx-auto animate-fade-in">
+                            <span data-bind="heroSubtitle">Experience seamless theme switching with three distinct visual experiences. Browse our collection of products with real-time theme changes.</span>
+                        </p>
+                        <button class="cta-button bg-t1-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-600 transform hover:scale-105 theme-transition animate-bounce-gentle" data-event="click:scrollToProducts">
+                            Explore Products
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- @COMPONENT: FeaturesSection -->
+                <section class="features-section py-16 bg-t1-background theme-transition">
+                    <div class="container mx-auto px-4">
+                        <h2 class="text-3xl font-bold text-center text-t1-text mb-12">
+                            Theme Features
+                        </h2>
+                        
+                        <div class="grid md:grid-cols-3 gap-8 animate-fade-in">
+                            <!-- Feature 1 -->
+                            <div class="feature-card bg-t1-surface p-6 rounded-lg shadow-sm hover:shadow-md theme-transition">
+                                <div class="text-t1-primary text-3xl mb-4">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-t1-text mb-3">Dynamic Theming</h3>
+                                <p class="text-t1-text-secondary">Switch between three completely different visual experiences with instant updates across all components.</p>
+                            </div>
+                            
+                            <!-- Feature 2 -->
+                            <div class="feature-card bg-t1-surface p-6 rounded-lg shadow-sm hover:shadow-md theme-transition">
+                                <div class="text-t1-primary text-3xl mb-4">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-t1-text mb-3">Responsive Design</h3>
+                                <p class="text-t1-text-secondary">Optimized layouts that adapt beautifully across desktop, tablet, and mobile devices for each theme.</p>
+                            </div>
+                            
+                            <!-- Feature 3 -->
+                            <div class="feature-card bg-t1-surface p-6 rounded-lg shadow-sm hover:shadow-md theme-transition">
+                                <div class="text-t1-primary text-3xl mb-4">
+                                    <i class="fas fa-save"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold text-t1-text mb-3">Persistent Preferences</h3>
+                                <p class="text-t1-text-secondary">Your theme choice is saved locally and restored automatically when you return to the application.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- @COMPONENT: ProductsSection [integrates with FakeStore API] -->
+                <section class="products-section py-16 bg-t1-surface theme-transition" id="products">
+                    <div class="container mx-auto px-4">
+                        <div class="flex justify-between items-center mb-12">
+                            <h2 class="text-3xl font-bold text-t1-text">Featured Products</h2>
+                            <div class="flex items-center space-x-4">
+                                <!-- @COMPONENT: CategoryFilter -->
+                                <select id="category-filter" class="bg-t1-background border border-gray-300 rounded-md px-3 py-2 text-sm theme-transition" data-implementation="Filter products by category from API">
+                                    <option value="">All Categories</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="jewelery">Jewelry</option>
+                                    <option value="men's clothing">Men's Clothing</option>
+                                    <option value="women's clothing">Women's Clothing</option>
+                                </select>
+                                
+                                <button id="refresh-products" class="bg-t1-primary text-white px-4 py-2 rounded-md hover:bg-blue-600 theme-transition" data-event="click:refreshProducts">
+                                    <i class="fas fa-refresh mr-2"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- @COMPONENT: LoadingState -->
+                        <div id="loading-state" class="hidden text-center py-12">
+                            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-t1-primary"></div>
+                            <p class="mt-4 text-t1-text-secondary">Loading products...</p>
+                        </div>
+                        
+                        <!-- @COMPONENT: ProductGrid -->
+                        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in">
+                            <!-- @MAP: products.map(product => ( -->
+                            
+                            <!-- Sample Product Card 1 -->
+                            <div class="product-card bg-t1-background rounded-lg shadow-sm hover:shadow-lg theme-transition overflow-hidden" data-mock="true">
+                                <div class="aspect-w-1 aspect-h-1 w-full">
+                                    <!-- Modern wireless earbuds in sleek white charging case -->
+                                    <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                                         alt="Wireless earbuds" 
+                                         class="w-full h-48 object-cover" 
+                                         data-bind="product.image" />
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-t1-text mb-2 line-clamp-2" data-bind="product.title">
+                                        Premium Wireless Earbuds
+                                    </h3>
+                                    <p class="text-t1-text-secondary text-sm mb-3 line-clamp-2" data-bind="product.description">
+                                        High-quality wireless earbuds with noise cancellation and premium sound quality.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-lg font-bold text-t1-primary" data-bind="product.price">$79.99</span>
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400 text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <span class="text-t1-text-secondary text-sm ml-1" data-bind="product.rating.rate">(4.5)</span>
+                                        </div>
+                                    </div>
+                                    <button class="w-full mt-4 bg-t1-primary text-white py-2 rounded-md hover:bg-blue-600 theme-transition" data-event="click:addToCart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Sample Product Card 2 -->
+                            <div class="product-card bg-t1-background rounded-lg shadow-sm hover:shadow-lg theme-transition overflow-hidden" data-mock="true">
+                                <div class="aspect-w-1 aspect-h-1 w-full">
+                                    <!-- Elegant gold necklace with pendant on white background -->
+                                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                                         alt="Gold necklace" 
+                                         class="w-full h-48 object-cover" 
+                                         data-bind="product.image" />
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-t1-text mb-2 line-clamp-2" data-bind="product.title">
+                                        Elegant Gold Necklace
+                                    </h3>
+                                    <p class="text-t1-text-secondary text-sm mb-3 line-clamp-2" data-bind="product.description">
+                                        Beautiful 18k gold necklace with delicate pendant, perfect for special occasions.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-lg font-bold text-t1-primary" data-bind="product.price">$299.99</span>
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400 text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <span class="text-t1-text-secondary text-sm ml-1" data-bind="product.rating.rate">(5.0)</span>
+                                        </div>
+                                    </div>
+                                    <button class="w-full mt-4 bg-t1-primary text-white py-2 rounded-md hover:bg-blue-600 theme-transition" data-event="click:addToCart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Sample Product Card 3 -->
+                            <div class="product-card bg-t1-background rounded-lg shadow-sm hover:shadow-lg theme-transition overflow-hidden" data-mock="true">
+                                <div class="aspect-w-1 aspect-h-1 w-full">
+                                    <!-- Stylish men's casual shirt on wooden hanger -->
+                                    <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                                         alt="Men's casual shirt" 
+                                         class="w-full h-48 object-cover" 
+                                         data-bind="product.image" />
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-t1-text mb-2 line-clamp-2" data-bind="product.title">
+                                        Premium Cotton Shirt
+                                    </h3>
+                                    <p class="text-t1-text-secondary text-sm mb-3 line-clamp-2" data-bind="product.description">
+                                        Comfortable cotton shirt with modern fit, available in multiple colors and sizes.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-lg font-bold text-t1-primary" data-bind="product.price">$49.99</span>
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400 text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <span class="text-t1-text-secondary text-sm ml-1" data-bind="product.rating.rate">(4.2)</span>
+                                        </div>
+                                    </div>
+                                    <button class="w-full mt-4 bg-t1-primary text-white py-2 rounded-md hover:bg-blue-600 theme-transition" data-event="click:addToCart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Sample Product Card 4 -->
+                            <div class="product-card bg-t1-background rounded-lg shadow-sm hover:shadow-lg theme-transition overflow-hidden" data-mock="true">
+                                <div class="aspect-w-1 aspect-h-1 w-full">
+                                    <!-- Elegant women's dress displayed on mannequin -->
+                                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                                         alt="Women's dress" 
+                                         class="w-full h-48 object-cover" 
+                                         data-bind="product.image" />
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-t1-text mb-2 line-clamp-2" data-bind="product.title">
+                                        Elegant Summer Dress
+                                    </h3>
+                                    <p class="text-t1-text-secondary text-sm mb-3 line-clamp-2" data-bind="product.description">
+                                        Flowing summer dress with floral pattern, perfect for casual and semi-formal occasions.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-lg font-bold text-t1-primary" data-bind="product.price">$89.99</span>
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400 text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <span class="text-t1-text-secondary text-sm ml-1" data-bind="product.rating.rate">(4.7)</span>
+                                        </div>
+                                    </div>
+                                    <button class="w-full mt-4 bg-t1-primary text-white py-2 rounded-md hover:bg-blue-600 theme-transition" data-event="click:addToCart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <!-- @COMPONENT: LoadMoreButton -->
+                        <div class="text-center mt-12">
+                            <button class="bg-t1-secondary text-white px-8 py-3 rounded-lg hover:bg-gray-600 theme-transition" data-event="click:loadMore" data-implementation="Load more products from API">
+                                Load More Products
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+            <!-- @END_COMPONENT: HomePage -->
+            
+            <!-- @COMPONENT: AboutPage -->
+            <div id="about-page" class="page-content hidden">
+                <section class="py-16 bg-t1-background theme-transition">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-4xl mx-auto">
+                            <h1 class="text-4xl font-bold text-center text-t1-text mb-8 animate-fade-in">About ThemeShop</h1>
+                            
+                            <div class="prose prose-lg mx-auto text-t1-text-secondary animate-fade-in">
+                                <p class="text-xl leading-relaxed mb-6">
+                                    ThemeShop is a revolutionary multi-theme e-commerce platform that demonstrates the power of dynamic user interface design. Our application showcases three distinct visual themes, each offering a completely different user experience while maintaining consistent functionality.
+                                </p>
+                                
+                                <div class="grid md:grid-cols-3 gap-8 my-12">
+                                    <div class="text-center bg-t1-surface p-6 rounded-lg theme-transition">
+                                        <h3 class="text-xl font-semibold text-t1-text mb-3">Theme 1: Minimal</h3>
+                                        <p class="text-t1-text-secondary">Clean, modern design inspired by Scandinavian aesthetics with plenty of white space and subtle interactions.</p>
+                                    </div>
+                                    
+                                    <div class="text-center bg-t1-surface p-6 rounded-lg theme-transition">
+                                        <h3 class="text-xl font-semibold text-t1-text mb-3">Theme 2: Professional</h3>
+                                        <p class="text-t1-text-secondary">Dark, sophisticated interface with sidebar navigation and serif typography for a professional feel.</p>
+                                    </div>
+                                    
+                                    <div class="text-center bg-t1-surface p-6 rounded-lg theme-transition">
+                                        <h3 class="text-xl font-semibold text-t1-text mb-3">Theme 3: Playful</h3>
+                                        <p class="text-t1-text-secondary">Vibrant, colorful design with card-based layouts and playful typography for a fun shopping experience.</p>
+                                    </div>
+                                </div>
+                                
+                                <h2 class="text-2xl font-bold text-t1-text mb-4">Technical Implementation</h2>
+                                <ul class="list-disc list-inside space-y-2 text-t1-text-secondary">
+                                    <li>Built with React and TypeScript for type safety and maintainability</li>
+                                    <li>Styled with Tailwind CSS for rapid development and consistency</li>
+                                    <li>State management through Context API for global theme switching</li>
+                                    <li>Integration with FakeStore API for realistic product data</li>
+                                    <li>Responsive design ensuring optimal experience across all devices</li>
+                                    <li>Local storage persistence for user theme preferences</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- @END_COMPONENT: AboutPage -->
+            
+            <!-- @COMPONENT: ContactPage -->
+            <div id="contact-page" class="page-content hidden">
+                <section class="py-16 bg-t1-background theme-transition">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl mx-auto">
+                            <h1 class="text-4xl font-bold text-center text-t1-text mb-8 animate-fade-in">Contact Us</h1>
+                            
+                            <!-- @COMPONENT: ContactForm -->
+                            <form class="bg-t1-surface p-8 rounded-lg shadow-sm animate-fade-in theme-transition" data-implementation="Should handle form submission and validation">
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-t1-text mb-2">First Name</label>
+                                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-t1-primary bg-t1-background text-t1-text theme-transition" data-bind="formData.firstName" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-t1-text mb-2">Last Name</label>
+                                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-t1-primary bg-t1-background text-t1-text theme-transition" data-bind="formData.lastName" />
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-t1-text mb-2">Email Address</label>
+                                    <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-t1-primary bg-t1-background text-t1-text theme-transition" data-bind="formData.email" />
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-t1-text mb-2">Subject</label>
+                                    <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-t1-primary bg-t1-background text-t1-text theme-transition" data-bind="formData.subject">
+                                        <option>General Inquiry</option>
+                                        <option>Technical Support</option>
+                                        <option>Feature Request</option>
+                                        <option>Bug Report</option>
+                                        <option>Partnership</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-t1-text mb-2">Message</label>
+                                    <textarea rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-t1-primary bg-t1-background text-t1-text theme-transition" placeholder="Tell us how we can help you..." data-bind="formData.message"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-t1-primary text-white py-3 rounded-md font-semibold hover:bg-blue-600 theme-transition" data-event="click:submitContactForm">
+                                    Send Message
+                                </button>
+                            </form>
+                            
+                            <!-- @COMPONENT: ContactInfo -->
+                            <div class="mt-12 text-center">
+                                <h3 class="text-xl font-semibold text-t1-text mb-4">Other Ways to Reach Us</h3>
+                                <div class="flex justify-center space-x-8 text-t1-text-secondary">
+                                    <div class="text-center">
+                                        <i class="fas fa-envelope text-2xl text-t1-primary mb-2"></i>
+                                        <p>support@themeshop.com</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-phone text-2xl text-t1-primary mb-2"></i>
+                                        <p>+1 (555) 123-4567</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-map-marker-alt text-2xl text-t1-primary mb-2"></i>
+                                        <p>San Francisco, CA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- @END_COMPONENT: ContactPage -->
+            
+        </main>
+        <!-- @END_COMPONENT: MainLayout -->
+        
+        <!-- @COMPONENT: Footer -->
+        <footer class="bg-t1-surface border-t border-gray-200 py-12 theme-transition">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-store text-t1-primary text-xl"></i>
+                            <span class="brand font-bold text-t1-primary">ThemeShop</span>
+                        </div>
+                        <p class="text-t1-text-secondary text-sm">Experience the future of e-commerce with dynamic theming and seamless user experiences.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-t1-text mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm text-t1-text-secondary">
+                            <li><a href="#home" class="hover:text-t1-primary theme-transition">Home</a></li>
+                            <li><a href="#about" class="hover:text-t1-primary theme-transition">About</a></li>
+                            <li><a href="#contact" class="hover:text-t1-primary theme-transition">Contact</a></li>
+                            <li><a href="#" class="hover:text-t1-primary theme-transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-t1-text mb-4">Categories</h4>
+                        <ul class="space-y-2 text-sm text-t1-text-secondary">
+                            <li><a href="#" class="hover:text-t1-primary theme-transition">Electronics</a></li>
+                            <li><a href="#" class="hover:text-t1-primary theme-transition">Jewelry</a></li>
+                            <li><a href="#" class="hover:text-t1-primary theme-transition">Men's Clothing</a></li>
+                            <li><a href="#" class="hover:text-t1-primary theme-transition">Women's Clothing</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-t1-text mb-4">Connect</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-t1-text-secondary hover:text-t1-primary theme-transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-t1-text-secondary hover:text-t1-primary theme-transition">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="text-t1-text-secondary hover:text-t1-primary theme-transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-t1-text-secondary hover:text-t1-primary theme-transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-200 mt-8 pt-8 text-center">
+                    <p class="text-t1-text-secondary text-sm">© 2024 ThemeShop. All rights reserved. Built with React, TypeScript, and Tailwind CSS.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- @END_COMPONENT: Footer -->
+        
+    </div>
+    <!-- @END_COMPONENT: App -->
+
+    <script>
+        (function() {
+            // Theme management system
+            const themes = {
+                'theme-1': {
+                    bodyClass: 'theme-1',
+                    colors: {
+                        primary: 'text-t1-primary',
+                        secondary: 'text-t1-secondary',
+                        background: 'bg-t1-background',
+                        surface: 'bg-t1-surface',
+                        text: 'text-t1-text',
+                        textSecondary: 'text-t1-text-secondary'
+                    },
+                    layout: 'standard'
+                },
+                'theme-2': {
+                    bodyClass: 'theme-2',
+                    colors: {
+                        primary: 'text-t2-primary',
+                        secondary: 'text-t2-secondary',
+                        background: 'bg-t2-background',
+                        surface: 'bg-t2-surface',
+                        text: 'text-t2-text',
+                        textSecondary: 'text-t2-text-secondary'
+                    },
+                    layout: 'sidebar'
+                },
+                'theme-3': {
+                    bodyClass: 'theme-3',
+                    colors: {
+                        primary: 'text-t3-primary',
+                        secondary: 'text-t3-secondary',
+                        background: 'bg-t3-background',
+                        surface: 'bg-t3-surface',
+                        text: 'text-t3-text',
+                        textSecondary: 'text-t3-text-secondary'
+                    },
+                    layout: 'cards'
+                }
+            };
+
+            let currentTheme = localStorage.getItem('selectedTheme') || 'theme-1';
+
+            function applyTheme(themeName) {
+                const theme = themes[themeName];
+                const body = document.getElementById('app-body');
+                const header = document.getElementById('app-header');
+                const mainContent = document.getElementById('main-content');
+
+                // Remove all theme classes
+                Object.keys(themes).forEach(t => {
+                    body.classList.remove(themes[t].bodyClass);
+                });
+
+                // Add new theme class
+                body.classList.add(theme.bodyClass);
+
+                // Update color classes based on theme
+                updateThemeColors(themeName);
+
+                // Apply layout changes
+                applyLayoutChanges(themeName);
+
+                // Update theme selector
+                document.getElementById('theme-selector').value = themeName;
+
+                // Save to localStorage
+                localStorage.setItem('selectedTheme', themeName);
+                currentTheme = themeName;
+
+                // Trigger animation
+                body.style.opacity = '0.8';
+                setTimeout(() => {
+                    body.style.opacity = '1';
+                }, 150);
+            }
+
+            function updateThemeColors(themeName) {
+                // Update header colors
+                const header = document.getElementById('app-header');
+                const footerEl = document.querySelector('footer');
+                
+                // Clear existing theme color classes
+                const elementsToUpdate = [header, footerEl];
+                elementsToUpdate.forEach(el => {
+                    if (el) {
+                        // Remove old theme classes
+                        el.className = el.className.replace(/bg-t[123]-(background|surface)/g, '');
+                        el.className = el.className.replace(/text-t[123]-(text|primary|secondary)/g, '');
+                        el.className = el.className.replace(/border-t[123]-\w+/g, '');
+                        
+                        // Add new theme classes
+                        if (themeName === 'theme-1') {
+                            el.classList.add('bg-t1-surface', 'text-t1-text');
+                        } else if (themeName === 'theme-2') {
+                            el.classList.add('bg-t2-surface', 'text-t2-text');
+                        } else if (themeName === 'theme-3') {
+                            el.classList.add('bg-t3-surface', 'text-t3-text');
+                        }
+                    }
+                });
+
+                // Update all theme-sensitive elements
+                updateElementThemes(themeName);
+            }
+
+            function updateElementThemes(themeName) {
+                // Update buttons
+                const buttons = document.querySelectorAll('button:not(#theme-selector):not(#mobile-menu-btn)');
+                buttons.forEach(btn => {
+                    btn.className = btn.className.replace(/bg-t[123]-\w+/g, '').replace(/text-t[123]-\w+/g, '');
+                    if (btn.classList.contains('cta-button') || btn.textContent.includes('Add to Cart') || btn.textContent.includes('Send Message')) {
+                        btn.classList.add(`bg-t${themeName.slice(-1)}-primary`, 'text-white');
+                    } else {
+                        btn.classList.add(`bg-t${themeName.slice(-1)}-secondary`, 'text-white');
+                    }
+                });
+
+                // Update cards and surfaces
+                const cards = document.querySelectorAll('.feature-card, .product-card, form');
+                cards.forEach(card => {
+                    card.className = card.className.replace(/bg-t[123]-\w+/g, '').replace(/text-t[123]-\w+/g, '');
+                    card.classList.add(`bg-t${themeName.slice(-1)}-surface`);
+                });
+
+                // Update sections
+                const sections = document.querySelectorAll('section');
+                sections.forEach((section, index) => {
+                    section.className = section.className.replace(/bg-t[123]-\w+/g, '');
+                    if (index % 2 === 0) {
+                        section.classList.add(`bg-t${themeName.slice(-1)}-background`);
+                    } else {
+                        section.classList.add(`bg-t${themeName.slice(-1)}-surface`);
+                    }
+                });
+
+                // Update text elements
+                const textElements = document.querySelectorAll('h1, h2, h3, p, span, label');
+                textElements.forEach(el => {
+                    el.className = el.className.replace(/text-t[123]-\w+/g, '');
+                    if (el.classList.contains('text-lg') || el.classList.contains('text-xl') || el.tagName.match(/H[1-6]/)) {
+                        el.classList.add(`text-t${themeName.slice(-1)}-text`);
+                    } else {
+                        el.classList.add(`text-t${themeName.slice(-1)}-text-secondary`);
+                    }
+                });
+
+                // Update form inputs
+                const inputs = document.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    input.className = input.className.replace(/bg-t[123]-\w+/g, '').replace(/text-t[123]-\w+/g, '');
+                    input.classList.add(`bg-t${themeName.slice(-1)}-background`, `text-t${themeName.slice(-1)}-text`);
+                });
+            }
+
+            function applyLayoutChanges(themeName) {
+                const productGrid = document.getElementById('product-grid');
+                const mainContent = document.getElementById('main-content');
+                
+                if (themeName === 'theme-2') {
+                    // Apply sidebar layout for theme 2
+                    if (window.innerWidth >= 768) {
+                        mainContent.style.paddingLeft = '0'; // Would be sidebar width in real implementation
+                    }
+                } else if (themeName === 'theme-3') {
+                    // Apply card-focused layout for theme 3
+                    if (productGrid) {
+                        productGrid.className = productGrid.className.replace(/grid-cols-\w+/g, '');
+                        productGrid.classList.add('grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-3', 'xl:grid-cols-4');
+                    }
+                } else {
+                    // Standard layout for theme 1
+                    if (productGrid) {
+                        productGrid.className = productGrid.className.replace(/grid-cols-\w+/g, '');
+                        productGrid.classList.add('grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3', 'xl:grid-cols-4');
+                    }
+                }
+            }
+
+            // Navigation system
+            function showPage(pageId) {
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show selected page
+                const targetPage = document.getElementById(pageId + '-page');
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                    targetPage.style.animation = 'fadeIn 0.5s ease-in-out';
+                }
+
+                // Update navigation active states
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('font-semibold');
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('font-semibold');
+                    }
+                });
+            }
+
+            // Initialize application
+            function initializeApp() {
+                // Apply saved theme
+                applyTheme(currentTheme);
+                
+                // Show home page by default
+                showPage('home');
+
+                // Set up event listeners
+                setupEventListeners();
+
+                // Simulate API data loading
+                simulateApiLoading();
+            }
+
+            function setupEventListeners() {
+                // Theme selector
+                document.getElementById('theme-selector').addEventListener('change', function(e) {
+                    applyTheme(e.target.value);
+                });
+
+                // Navigation links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const pageId = this.dataset.page;
+                        showPage(pageId);
+                        
+                        // Close mobile menu if open
+                        document.getElementById('mobile-nav').classList.add('hidden');
+                    });
+                });
+
+                // Mobile menu toggle
+                document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                    const mobileNav = document.getElementById('mobile-nav');
+                    mobileNav.classList.toggle('hidden');
+                });
+
+                // CTA button scroll
+                document.querySelector('.cta-button').addEventListener('click', function() {
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                });
+
+                // Category filter (placeholder)
+                document.getElementById('category-filter').addEventListener('change', function() {
+                    // TODO: Implement category filtering with FakeStore API
+                    console.log('Category filter changed:', this.value);
+                });
+
+                // Refresh products button
+                document.getElementById('refresh-products').addEventListener('click', function() {
+                    simulateApiLoading();
+                });
+
+                // Contact form submission
+                const contactForm = document.querySelector('form');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        // TODO: Implement form submission logic
+                        alert('Thank you for your message! We\'ll get back to you soon.');
+                    });
+                }
+
+                // Add to cart buttons
+                document.querySelectorAll('[data-event="click:addToCart"]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // TODO: Implement add to cart functionality
+                        const productCard = this.closest('.product-card');
+                        const productTitle = productCard.querySelector('h3').textContent;
+                        alert(`Added "${productTitle}" to cart!`);
+                        
+                        // Add visual feedback
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = 'scale(1)';
+                        }, 150);
+                    });
+                });
+            }
+
+            function simulateApiLoading() {
+                const loadingState = document.getElementById('loading-state');
+                const productGrid = document.getElementById('product-grid');
+                
+                // Show loading state
+                loadingState.classList.remove('hidden');
+                productGrid.style.opacity = '0.5';
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    loadingState.classList.add('hidden');
+                    productGrid.style.opacity = '1';
+                    
+                    // TODO: Replace with actual FakeStore API integration
+                    console.log('Products loaded from FakeStore API');
+                }, 1500);
+            }
+
+            // Responsive design handler
+            function handleResize() {
+                applyLayoutChanges(currentTheme);
+            }
+
+            // Window resize listener
+            window.addEventListener('resize', handleResize);
+
+            // Initialize when DOM is loaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeApp);
+            } else {
+                initializeApp();
+            }
+
+            // Expose theme switching function globally for debugging
+            window.switchTheme = applyTheme;
+        })();
+    </script>
+</body>
+</html>
